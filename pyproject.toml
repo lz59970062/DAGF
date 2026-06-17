@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dagf"
+version = "0.1.0"
+description = "DAGF: Degradation-Aware Guidance Field for underwater image enhancement"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Zhi Li"},
+  {name = "HaoPeng Chen"},
+  {name = "You Yang"},
+  {name = "Qiong Liu"},
+]
+dependencies = [
+  "accelerate",
+  "numpy",
+  "opencv-python",
+  "pillow",
+  "pyyaml",
+  "safetensors",
+  "scikit-image",
+  "scikit-learn",
+  "scipy",
+  "timm",
+  "torch",
+  "torchvision",
+  "transformers",
+  "wandb",
+]
+
+[tool.setuptools.packages.find]
+include = ["dagf*"]
+

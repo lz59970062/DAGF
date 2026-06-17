@@ -1,0 +1,143 @@
+training:
+  num_workers: 8
+  pin_memory: true
+  batch_size: 8
+  num_epochs: 20
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  mixed_precision: true
+  lr_scheduler:
+    type: onecycle
+    warmup_epochs: 1
+    min_lr: 0.000001
+    pct_start: 0.05
+    step_size: 30
+    gamma: 0.1
+    milestones: [30, 60, 90]
+  optimizer:
+    type: adamw
+    eps: 0.00000001
+    betas: [0.9, 0.999]
+    nesterov: true
+  augmentation:
+    image_size: 448
+    interpolation: bilinear
+    train_aug:
+      random_crop: true
+      dynamic_size: false
+      size_options: [448]
+      random_horizontal_flip: true
+    val_aug:
+      center_crop: true
+      resize_mode: shortest
+  train_aug:
+    random_crop: false
+    shortest_crop: true
+    random_horizontal_flip: true
+    val_aug:
+      center_crop: true
+      resize_mode: shortest
+
+model:
+  name: dagf
+  backbone: dinov3
+  pretrained: true
+  iqa_query: true
+  dpt_features: 128
+  dpt_out_channels: [128, 256, 512, 512]
+  qmap_channels: 16
+  use_attention_head: true
+  use_cayley: true
+  use_linear: false
+  use_simple_head: false
+  worst_k_ratio: 0.1
+  worst_k_mix_lambda: 0.5
+  use_worstk_with_attention: true
+  attention_mix_lambda: 0.5
+  use_random_pool: true
+  use_multi_channel_attention: false
+
+pairwise:
+  margin: 0.0
+
+losses:
+  - type: ranking
+    weight: 1.0
+    margin: 0.05
+  - type: defect_smoothness
+    weight: 0.1
+  - type: differential_sparsity
+    weight: 0.2
+    weight_power: 1.0
+    color_space: lab
+    norm_method: nonlinear
+    norm_power: 2.0
+    weight_sigma: 1.0
+    abs_weight: 0.02
+
+dataset:
+  type: pairs_yaml
+  test_mode: false
+  train:
+    sample_mode: random
+    seed: 42
+    sampling_weights: [1.0]
+    yamls:
+      - path: data/train_pairs.yaml
+        root: data/images
+    # Optional no-reference clean-source pool for synthetic local/global degradation.
+    # single_good_folder: data/noref_clean
+    # single_good_folder_weight: 1.0
+  val:
+    sample_mode: round_robin
+    seed: 123
+    yamls:
+      - path: data/val_pairs.yaml
+        root: data/images
+
+checkpoint:
+  save_dir: outputs/dagf_vitl16
+  save_every_n_epochs: 2
+  keep_last_n: 10
+  resume_from: null
+  auto_resume: true
+
+validation:
+  eval_every_n_epochs: 1
+  eval_during_training: true
+  save_best_model: true
+  metric_for_best: pair_acc
+
+logging:
+  use_wandb: false
+  wandb:
+    project: dagf-training
+    entity: null
+    name: null
+    tags: [dagf, dinov3, underwater]
+    notes: DAGF guidance-field training
+  use_tensorboard: false
+  tensorboard:
+    log_dir: outputs/tensorboard
+  log_every_n_steps: 30
+  log_images: true
+  log_images_every_n_epochs: 10
+  max_log_images: 16
+
+distributed:
+  backend: nccl
+  find_unused_parameters: false
+
+system:
+  seed: 42
+  benchmark: true
+  deterministic: false
+  compile_model: false
+
+advanced:
+  gradient_accumulation_steps: 1
+  max_grad_norm: null
+  use_ema: false
+  ema_decay: 0.9999
+  label_smoothing: 0.1
+

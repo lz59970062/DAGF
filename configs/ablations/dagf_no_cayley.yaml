@@ -1,0 +1,6 @@
+model:
+  name: dagf
+  backbone: dinov3
+  use_cayley: false
+  use_linear: false
+

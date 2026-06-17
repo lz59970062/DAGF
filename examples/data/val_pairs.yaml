@@ -1,0 +1,8 @@
+metadata:
+  split: val
+  description: Example file only. Replace paths with your validation data.
+pairs:
+  - good: reference/img_1001.png
+    bads:
+      - file: degraded/img_1001_hazy.png
+

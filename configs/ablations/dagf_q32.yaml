@@ -1,0 +1,5 @@
+model:
+  name: dagf
+  backbone: dinov3
+  qmap_channels: 32
+

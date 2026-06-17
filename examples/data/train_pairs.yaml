@@ -1,0 +1,9 @@
+metadata:
+  split: train
+  description: Example file only. Replace paths with your training data.
+pairs:
+  - good: reference/img_0001.png
+    bads:
+      - file: degraded/img_0001_hazy.png
+      - file: degraded/img_0001_blur.png
+

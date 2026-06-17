@@ -1,0 +1,6 @@
+model:
+  name: dagf
+  backbone: dinov3
+  use_attention_head: true
+  use_worstk_with_attention: false
+

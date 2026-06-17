@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "DAGF: Degradation-Aware Guidance Field for Underwater Image Enhancement"
+authors:
+  - family-names: Li
+    given-names: Zhi
+  - family-names: Chen
+    given-names: HaoPeng
+  - family-names: Yang
+    given-names: You
+  - family-names: Liu
+    given-names: Qiong
+message: "If you use this code, please cite the DAGF paper."
+repository-code: "https://github.com/lz59970062/DAGF.git"
+

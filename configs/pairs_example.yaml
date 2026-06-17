@@ -1,0 +1,11 @@
+metadata:
+  description: Minimal DAGF pair-ranking YAML example.
+pairs:
+  - good: reference/img_0001.png
+    bads:
+      - file: degraded/img_0001_hazy.png
+      - file: degraded/img_0001_blur.png
+  - good: reference/img_0002.png
+    bads:
+      - file: degraded/img_0002_colorcast.png
+
